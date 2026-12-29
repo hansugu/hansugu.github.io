@@ -7,7 +7,12 @@ name: Update USATT rating
 on:
   schedule:
     - cron: "17 13 * * *"   # daily, 13:17 UTC (early morning Pacific)
-  workflow_dispatch: {}      # "Run workflow" button for a manual refresh
+  workflow_dispatch:          # "Run workflow" button for a manual refresh
+    inputs:
+      force:
+        description: "Save a fresh copy even if nothing changed"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -20,7 +25,7 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
@@ -38,6 +43,8 @@ jobs:
           jq -e '.player.tournamentRating > 0 and (.history | length) > 0' /tmp/new.json > /dev/null
 
       - name: Commit if changed
+        env:
+          FORCE: ${{ inputs.force }}
         run: |
           set -euo pipefail
           mkdir -p data
@@ -47,7 +54,7 @@ jobs:
           age=$(( $(date +%s) - ${last:-0} ))
           # Commit when the data changes, and at least every 30 days so
           # GitHub does not pause this schedule for inactivity (60 days).
-          if [ "$old" != "$new" ] || [ "$age" -gt 2592000 ]; then
+          if [ "$old" != "$new" ] || [ "$age" -gt 2592000 ] || [ "${FORCE:-false}" = "true" ]; then
             jq --arg t "$(date -u +%FT%TZ)" '. + {fetchedAt: $t}' /tmp/new.json > data/usatt.json
             git config user.name  "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
