@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hansu Gu — Senior Applied Scientist</title>
+<meta name="description" content="Hansu Gu — Senior Applied Scientist at Amazon and Adjunct Professor at Northeastern University. Machine learning, deep learning and large-scale data systems.">
+<meta property="og:title" content="Hansu Gu">
+<meta property="og:description" content="Senior Applied Scientist at Amazon · Adjunct Professor at Northeastern University">
+<meta property="og:url" content="https://www.guhansu.com/">
+<meta property="og:image" content="https://www.guhansu.com/photo.jpg">
+<link rel="canonical" href="https://www.guhansu.com/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231f3a5f'/><text x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='30' fill='%23f6f3ec'>HG</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f3ec; --ink:#1b1f24; --muted:#5c636b; --line:#dcd6c9;
+    --accent:#1f3a5f; --accent-soft:#e6e1d4;
+    --serif:"Newsreader", Georgia, "Times New Roman", serif;
+    --sans:"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#14171b; --ink:#e9e6df; --muted:#9aa1a9; --line:#2b3037; --accent:#9cc0ea; --accent-soft:#1f252c; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent}
+  a:hover{border-bottom-color:currentColor}
+  .wrap{max-width:860px;margin:0 auto;padding:0 28px}
+
+  nav{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:5}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+  nav .brand{font-family:var(--serif);font-size:20px;color:var(--ink);border:0}
+  nav ul{list-style:none;display:flex;gap:22px;margin:0;padding:0;font-size:14px}
+  nav ul a{color:var(--muted)}
+  nav ul a:hover{color:var(--ink)}
+
+  header.hero{padding:88px 0 56px;border-bottom:1px solid var(--line)}
+  .hero .photo{display:block;width:132px;height:132px;border-radius:50%;object-fit:cover;margin-bottom:28px;box-shadow:0 0 0 6px var(--accent-soft)}
+  .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,7vw,60px);line-height:1.05;margin:0 0 14px;letter-spacing:-.01em}
+  .hero .role{font-size:18px;color:var(--muted);margin:0 0 24px}
+  .hero .role strong{color:var(--ink);font-weight:500}
+  .hero p.lede{font-family:var(--serif);font-size:21px;line-height:1.5;max-width:640px;margin:0 0 28px}
+  .links{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--ink);background:transparent}
+  .btn:hover{border-color:var(--accent);color:var(--accent)}
+  .btn svg{width:16px;height:16px;fill:currentColor}
+
+  section{padding:56px 0;border-bottom:1px solid var(--line)}
+  section:last-of-type{border-bottom:0}
+  h2{font-family:var(--serif);font-weight:400;font-size:30px;margin:0 0 28px}
+  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+
+  .timeline{list-style:none;margin:0;padding:0}
+  .timeline>li{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:18px 0;border-top:1px solid var(--line)}
+  .timeline>li:first-child{border-top:0;padding-top:0}
+  .when{font-size:14px;color:var(--muted);padding-top:2px}
+  .what h3{font-size:17px;font-weight:600;margin:0}
+  .what .org{color:var(--muted);margin:2px 0 0;font-size:15px}
+  .what ul{margin:10px 0 0;padding-left:18px;color:var(--ink);font-size:15px}
+  .what ul li{margin:4px 0}
+  .sub{margin-top:12px;padding-left:14px;border-left:2px solid var(--accent-soft)}
+  .sub div{margin:8px 0}
+  .sub .t{font-weight:500}
+  .sub .d{color:var(--muted);font-size:14px}
+
+  .pubs{list-style:none;margin:0;padding:0;counter-reset:p}
+  .pubs li{padding:16px 0;border-top:1px solid var(--line)}
+  .pubs li:first-child{border-top:0;padding-top:0}
+  .pubs .title{font-family:var(--serif);font-size:19px;line-height:1.35}
+  .pubs .venue{color:var(--muted);font-size:14px;margin-top:4px}
+
+  .edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .card{border:1px solid var(--line);border-radius:14px;padding:20px}
+  .card h3{font-size:17px;margin:0 0 4px;font-weight:600}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+  .tags li{background:var(--accent-soft);padding:6px 12px;border-radius:8px;font-size:14px}
+
+  footer{padding:36px 0 56px;color:var(--muted);font-size:13px}
+
+  @media (max-width:640px){
+    nav ul{display:none}
+    header.hero{padding:56px 0 40px}
+    .timeline>li{grid-template-columns:1fr;gap:4px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Hansu Gu</a>
+    <ul>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <img class="photo" src="photo.jpg" alt="Portrait of Hansu Gu" width="132" height="132">
+    <h1>Hansu Gu</h1>
+    <p class="role"><strong>Senior Applied Scientist</strong>, Amazon &nbsp;·&nbsp; <strong>Adjunct Professor</strong>, Northeastern University &nbsp;·&nbsp; Seattle area</p>
+    <p class="lede">I build machine learning systems that work at scale — from deep learning at Amazon and Microsoft to big-data analytics at Seagate, and earlier, research on event detection and location inference in online social networks.</p>
+    <div class="links">
+      <a class="btn" href="https://www.linkedin.com/in/hansugu/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        LinkedIn
+      </a>
+      <a class="btn" href="#publications">Publications</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="experience">
+  <div class="wrap">
+    <p class="eyebrow">Career</p>
+    <h2>Experience</h2>
+    <ul class="timeline">
+      <li>
+        <div class="when">Jun 2025 – Present</div>
+        <div class="what">
+          <h3>Adjunct Professor</h3>
+          <p class="org">Northeastern University · Part-time</p>
+        </div>
+      </li>
+      <li>
+        <div class="when">Jul 2020 – Present</div>
+        <div class="what">
+          <h3>Senior Applied Scientist</h3>
+          <p class="org">Amazon · Seattle, WA</p>
+          <ul><li>Deep learning</li></ul>
+        </div>
+      </li>
+      <li>
+        <div class="when">Feb 2019 – Jul 2020</div>
+        <div class="what">
+          <h3>Applied Scientist</h3>
+          <p class="org">Microsoft · Bellevue, WA</p>
+          <ul><li>Deep learning</li></ul>
+        </div>
+      </li>
+      <li>
+        <div class="when">Feb 2014 – Jan 2019</div>
+        <div class="what">
+          <h3>Seagate Technology</h3>
+          <p class="org">5 years · three roles</p>
+          <div class="sub">
+            <div><span class="t">Senior Staff Data Scientist</span> <span class="d">· Oct 2016 – Jan 2019</span></div>
+            <div><span class="t">Data Scientist | Staff Engineer</span> <span class="d">· May 2015 – Sep 2016</span><br>
+              <span class="d">Designed and implemented machine learning and big-data capabilities for manufacturing process improvement.</span></div>
+            <div><span class="t">Data Scientist | Senior Engineer</span> <span class="d">· Feb 2014 – May 2015</span></div>
+          </div>
+          <ul>
+            <li>Built large-scale smart data-storage analytics in Spark, and machine learning capabilities for distributed platforms such as Hadoop and Spark.</li>
+            <li>Researched and implemented a machine learning algorithm for automated performance optimization of distributed storage systems.</li>
+            <li>Implemented an open-source Hadoop 2 workflow accelerator connecting Seagate's distributed storage with Hadoop — <a href="https://github.com/Seagate/hadoop-on-lustre2" target="_blank" rel="noopener">source on GitHub</a>.</li>
+            <li>Built predictive models for manufacturing analytics.</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div class="when">Summer 2013</div>
+        <div class="what">
+          <h3>Research Intern</h3>
+          <p class="org">Gnip (acquired by Twitter)</p>
+          <ul><li>Designed a machine learning algorithm, based on profile locations and geo-tagged tweets, to enrich the Twitter firehose with predicted location.</li></ul>
+        </div>
+      </li>
+      <li>
+        <div class="when">Summer 2012</div>
+        <div class="what">
+          <h3>Data Science Intern</h3>
+          <p class="org">The World Bank · Washington, D.C.</p>
+          <ul><li>Analyzed user-generated content from an online social network to understand interaction patterns and site growth.</li></ul>
+        </div>
+      </li>
+      <li>
+        <div class="when">Summer 2010</div>
+        <div class="what">
+          <h3>Research Intern</h3>
+          <p class="org">IBM</p>
+          <ul><li>Designed a text-mining algorithm to extract expertise phrases from project description documents.</li></ul>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="publications">
+  <div class="wrap">
+    <p class="eyebrow">Research</p>
+    <h2>Selected publications</h2>
+    <ul class="pubs">
+      <li>
+        <div class="title">AnchorMF: Towards effective event context identification</div>
+        <div class="venue">ACM Conference on Information and Knowledge Management (CIKM), 2013</div>
+      </li>
+      <li>
+        <div class="title">Fusing text and friendships for location inference in online social networks</div>
+        <div class="venue">IEEE/WIC/ACM International Conference on Web Intelligence (WI), 2012 · <a href="http://dl.acm.org/citation.cfm?id=2457524.2457677" target="_blank" rel="noopener">ACM DL</a></div>
+      </li>
+      <li>
+        <div class="title">ETree: Effective and efficient event modeling for real-time online social media networks</div>
+        <div class="venue">IEEE/WIC/ACM International Conference on Web Intelligence (WI), 2011 · <a href="http://dl.acm.org/citation.cfm?id=2052366" target="_blank" rel="noopener">ACM DL</a></div>
+      </li>
+      <li>
+        <div class="title">An approach to sharing legacy TV/arcade games for real-time collaboration</div>
+        <div class="venue">IEEE International Conference on Distributed Computing Systems (ICDCS), 2009</div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <p class="eyebrow">Background</p>
+    <h2>Education</h2>
+    <div class="edu">
+      <div class="card">
+        <h3>University of Colorado Boulder</h3>
+        <p>Ph.D., Electrical and Computer Engineering<br>2008 – 2013</p>
+      </div>
+      <div class="card">
+        <h3>Fudan University</h3>
+        <p>B.S., Computer Science<br>2004 – 2008</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <p class="eyebrow">Toolkit</p>
+    <h2>Skills</h2>
+    <ul class="tags">
+      <li>Machine Learning</li><li>Deep Learning</li><li>Data Mining</li>
+      <li>Python</li><li>Java</li><li>Scala</li><li>R</li><li>SQL</li>
+      <li>Spark</li><li>Hadoop</li><li>Cassandra</li>
+    </ul>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <p class="eyebrow">Get in touch</p>
+    <h2>Contact</h2>
+    <p>The best way to reach me is a message on <a href="https://www.linkedin.com/in/hansugu/" target="_blank" rel="noopener">LinkedIn</a>.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="y">2026</span> Hansu Gu</div>
+</footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+</body>
+</html>
