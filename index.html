@@ -81,10 +81,45 @@
   .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
   .tags li{background:var(--accent-soft);padding:6px 12px;border-radius:8px;font-size:14px}
 
+  .tt-intro{font-family:var(--serif);font-size:19px;line-height:1.55;max-width:680px;margin:0 0 32px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 32px}
+  @media (max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .stat .n{font-family:var(--sans);font-weight:600;font-size:30px;line-height:1.1;letter-spacing:-.01em;font-variant-numeric:lining-nums tabular-nums;color:var(--accent)}
+  .stat .l{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+  .chart{border:1px solid var(--line);border-radius:14px;padding:18px 18px 8px;margin:0 0 28px}
+  .chart h3{font-size:15px;font-weight:600;margin:0 0 4px}
+  .chart p{font-size:13px;color:var(--muted);margin:0 0 6px}
+  .chart svg{width:100%;height:auto;display:block;overflow:visible}
+  .chart .axis{stroke:var(--line)}
+  .chart .line{fill:none;stroke:var(--accent);stroke-width:2.5}
+  .chart .dot{fill:var(--bg);stroke:var(--accent);stroke-width:2.5}
+  .chart text{font-family:var(--sans);font-size:11px;fill:var(--muted)}
+  .chart text.v{fill:var(--ink);font-weight:600;font-size:12px}
+  .events{list-style:none;margin:0 0 24px;padding:0}
+  .events li{display:grid;grid-template-columns:1fr auto;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+  .events li:first-child{border-top:0}
+  .events .e-name{font-weight:500}
+  .events .e-meta{color:var(--muted);font-size:13px}
+  .events .delta{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent);align-self:center}
+  .events .delta.neg{color:var(--muted)}
+  .fine{font-size:13px;color:var(--muted)}
+
   footer{padding:36px 0 56px;color:var(--muted);font-size:13px}
 
   @media (max-width:640px){
-    nav ul{display:none}
+    .wrap{padding:0 20px}
+    nav .wrap{gap:16px}
+    nav .brand{flex:none;font-size:18px}
+    nav ul{min-width:0;gap:16px;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none;font-size:13px}
+    nav ul::-webkit-scrollbar{display:none}
+    section{padding:44px 0}
+    h2{font-size:26px}
+    .hero p.lede{font-size:19px}
+    .tt-intro{font-size:17px}
+    .stat .n{font-size:26px}
+    .chart{padding:14px 12px 6px}
+    .events li{font-size:14px}
     header.hero{padding:56px 0 40px}
     .timeline>li{grid-template-columns:1fr;gap:4px}
   }
@@ -99,6 +134,7 @@
       <li><a href="#experience">Experience</a></li>
       <li><a href="#publications">Publications</a></li>
       <li><a href="#education">Education</a></li>
+      <li><a href="#table-tennis">Table Tennis</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
@@ -109,13 +145,14 @@
     <img class="photo" src="photo.jpg" alt="Portrait of Hansu Gu" width="132" height="132">
     <h1>Hansu Gu</h1>
     <p class="role"><strong>Senior Applied Scientist</strong>, Amazon &nbsp;·&nbsp; <strong>Adjunct Professor</strong>, Northeastern University &nbsp;·&nbsp; Seattle area</p>
-    <p class="lede">I build machine learning systems that work at scale — from deep learning at Amazon and Microsoft to big-data analytics at Seagate, and earlier, research on event detection and location inference in online social networks.</p>
+    <p class="lede">I build machine learning systems that work at scale — from deep learning at Amazon and Microsoft to big-data analytics at Seagate, and earlier, research on event detection and location inference in online social networks. Away from work, I compete in table tennis tournaments rated by USA Table Tennis.</p>
     <div class="links">
       <a class="btn" href="https://www.linkedin.com/in/hansugu/" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
         LinkedIn
       </a>
       <a class="btn" href="#publications">Publications</a>
+      <a class="btn" href="#table-tennis">Table tennis</a>
     </div>
   </div>
 </header>
@@ -250,6 +287,40 @@
   </div>
 </section>
 
+<section id="table-tennis">
+  <div class="wrap">
+    <p class="eyebrow">Beyond work</p>
+    <h2>Table tennis</h2>
+    <p class="tt-intro">Table tennis is my favorite pursuit outside of machine learning. I have played tournaments sanctioned by USA Table Tennis (USATT) since 2012, from local opens in Colorado to the North American Teams and the US Open, and today I play out of the <span id="tt-club">Seattle Pacific Table Tennis Club</span>. Like any good model, my game always has room to improve.</p>
+
+    <div class="stats">
+      <div class="stat"><div class="n" id="tt-rating">2032</div><div class="l">Tournament rating</div></div>
+      <div class="stat"><div class="n" id="tt-league">2042</div><div class="l">League rating</div></div>
+      <div class="stat"><div class="n" id="tt-rank">#1218</div><div class="l">USATT rank, active players</div></div>
+      <div class="stat"><div class="n" id="tt-record">49&ndash;40</div><div class="l">Tournament match record</div></div>
+    </div>
+
+    <div class="chart">
+      <h3>Tournament rating over time</h3>
+      <p>Rating after each USATT tournament</p>
+      <svg id="tt-chart" viewBox="0 0 640 200" role="img" aria-label="USATT tournament rating over time"></svg>
+    </div>
+
+    <ul class="events" id="tt-events">
+      <li><div><div class="e-name">2026 US Open Table Tennis Championships</div><div class="e-meta">Dec 2026 &middot; 2017 &rarr; 2032 &middot; 8W&ndash;7L</div></div><div class="delta">+15</div></li>
+      <li><div><div class="e-name">2019 JOOLA North American Teams</div><div class="e-meta">Dec 2019 &middot; 1989 &rarr; 2017 &middot; 13W&ndash;9L</div></div><div class="delta">+28</div></li>
+      <li><div><div class="e-name">America's Team Championship</div><div class="e-meta">May 2017 &middot; 1897 &rarr; 1989 &middot; 10W&ndash;11L</div></div><div class="delta">+92</div></li>
+      <li><div><div class="e-name">2016 JOOLA NA Teams</div><div class="e-meta">Nov 2016 &middot; 1788 &rarr; 1897 &middot; 7W&ndash;10L</div></div><div class="delta">+109</div></li>
+      <li><div><div class="e-name">2013 Rocky Mountain State Games</div><div class="e-meta">Jul 2013 &middot; 1792 &rarr; 1788 &middot; 3W&ndash;2L</div></div><div class="delta neg">&minus;4</div></li>
+    </ul>
+
+    <div class="links">
+      <a class="btn" href="https://ratings.usatt.org/?player=89638" target="_blank" rel="noopener">USATT rating profile &middot; #89638</a>
+    </div>
+    <p class="fine" id="tt-updated">Updated automatically from USA Table Tennis.</p>
+  </div>
+</section>
+
 <section id="contact">
   <div class="wrap">
     <p class="eyebrow">Get in touch</p>
@@ -262,6 +333,66 @@
 <footer>
   <div class="wrap">© <span id="y">2026</span> Hansu Gu</div>
 </footer>
+<script>window.TT_FALLBACK={"player":{"usattId":89638,"club":"Seattle Pacific Table Tennis Club","tournamentRating":2032,"leagueRating":2042,"activeRank":1218,"leagueRank":622,"lastPlayed":"2026-12-21T00:00:00.000Z"},"history":[{"name":"Longmont Fall Open","type":"Tournament","startDate":"2012-11-10T12:00:00","endDate":"2012-11-10T12:00:00","beginRating":0,"finalRating":1792,"matches":9,"wins":8},{"name":"2013 Rocky Mountain State Games","type":"Tournament","startDate":"2013-07-21T12:00:00","endDate":"2013-07-21T12:00:00","beginRating":1792,"finalRating":1788,"matches":5,"wins":3},{"name":"2016 JOOLA NA Teams","type":"Tournament","startDate":"2016-11-25T12:00:00","endDate":"2016-11-27T12:00:00","beginRating":1788,"finalRating":1897,"matches":17,"wins":7},{"name":"America's Team Championship","type":"Tournament","startDate":"2017-05-27T12:00:00","endDate":"2017-05-28T12:00:00","beginRating":1897,"finalRating":1989,"matches":21,"wins":10},{"name":"Spttc Saturday Night League","type":"League","startDate":"2019-11-02T12:00:00","endDate":"2019-11-02T12:00:00","beginRating":0,"finalRating":2034,"matches":6,"wins":3},{"name":"2019 JOOLA North American Teams","type":"Tournament","startDate":"2019-11-29T12:00:00","endDate":"2019-12-01T12:00:00","beginRating":1989,"finalRating":2017,"matches":22,"wins":13},{"name":"SPTTC Saturday O-1300 League","type":"League","startDate":"2026-11-28T12:00:00","endDate":"2026-11-28T12:00:00","beginRating":2034,"finalRating":2042,"matches":6,"wins":3},{"name":"2026 US OPEN TABLE TENNIS CHAMPIONSHIPS","type":"Tournament","startDate":"2026-12-16T12:00:00","endDate":"2026-12-21T12:00:00","beginRating":2017,"finalRating":2032,"matches":15,"wins":8}]};</script>
+<script>
+/* Table tennis: render data/usatt.json, which a daily GitHub Action refreshes from USATT. */
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  function $(id){return document.getElementById(id);}
+  function set(id,v){var e=$(id); if(e&&v!=null&&v!=='') e.textContent=v;}
+  function mon(d){return new Date(d).toLocaleDateString('en-US',{month:'short',year:'numeric',timeZone:'UTC'});}
+  function title(n){ if(n!==n.toUpperCase()) return n;
+    return n.toLowerCase().replace(/\b([a-z])([a-z]*)/g,function(m,a,b){return (m.length<=2?m.toUpperCase():a.toUpperCase()+b);}); }
+  function el(tag,cls,txt){var e=document.createElement(tag); if(cls)e.className=cls; if(txt!=null)e.textContent=txt; return e;}
+  function svg(tag,attrs,txt){var e=document.createElementNS(NS,tag); for(var k in attrs)e.setAttribute(k,attrs[k]); if(txt!=null)e.textContent=txt; return e;}
+  function chart(t){
+    var c=$('tt-chart'); if(!c||!t.length) return; while(c.firstChild)c.removeChild(c.firstChild);
+    pts=t.map(function(e){return {y:new Date(e.endDate).getUTCFullYear(),v:e.finalRating};});
+    var vs=pts.map(function(p){return p.v;}), lo=Math.min.apply(null,vs), hi=Math.max.apply(null,vs);
+    var pad=Math.max(40,(hi-lo)*0.15); lo-=pad; hi+=pad;
+    var W=Math.round(Math.max(280,Math.min(760,(c.parentNode.clientWidth||640)-36))), H=200, sm=W<480;
+    c.setAttribute('viewBox','0 0 '+W+' '+H);
+    var X0=sm?24:70,X1=W-(sm?24:40),Y0=160,Y1=32, n=pts.length;
+    function x(i){return n===1?(X0+X1)/2:X0+i*(X1-X0)/(n-1);}
+    function y(v){return Y0-(v-lo)/(hi-lo)*(Y0-Y1);}
+    c.appendChild(svg('line',{'class':'axis',x1:8,y1:Y0,x2:W-8,y2:Y0}));
+    [1500,2000,2500].forEach(function(g){ if(g>lo&&g<hi){
+      c.appendChild(svg('line',{'class':'axis',x1:8,y1:y(g),x2:W-8,y2:y(g),'stroke-dasharray':'3 4'}));
+      c.appendChild(svg('text',{x:8,y:y(g)+14,'text-anchor':'start'},String(g))); }});
+    c.appendChild(svg('polyline',{'class':'line',points:pts.map(function(p,i){return x(i)+','+y(p.v);}).join(' ')}));
+    pts.forEach(function(p,i){
+      c.appendChild(svg('circle',{'class':'dot',cx:x(i),cy:y(p.v),r:4.5}));
+      c.appendChild(svg('text',{'class':'v',x:x(i),y:y(p.v)-12,'text-anchor':'middle'},String(p.v)));
+      c.appendChild(svg('text',{x:x(i),y:180,'text-anchor':'middle'},sm&&n>5?"'"+String(p.y).slice(2):String(p.y)));
+    });
+    c.setAttribute('aria-label','USATT tournament rating over time, from '+pts[0].v+' in '+pts[0].y+' to '+pts[n-1].v+' in '+pts[n-1].y);
+  }
+  function events(t){
+    var ul=$('tt-events'); if(!ul) return; while(ul.firstChild)ul.removeChild(ul.firstChild);
+    t.slice().reverse().slice(0,5).forEach(function(e){
+      var d=e.finalRating-(e.beginRating||e.finalRating), li=el('li'), info=el('div');
+      var meta=mon(e.endDate)+' \u00b7 '+(e.beginRating?e.beginRating+' \u2192 ':'')+e.finalRating+' \u00b7 '+e.wins+'W\u2013'+(e.matches-e.wins)+'L';
+      info.appendChild(el('div','e-name',title(e.name))); info.appendChild(el('div','e-meta',meta));
+      li.appendChild(info);
+      li.appendChild(el('div','delta'+(d<0?' neg':''), e.beginRating?(d>0?'+':d<0?'\u2212':'')+Math.abs(d):'New'));
+      ul.appendChild(li);
+    });
+  }
+  function draw(d){
+    var p=d.player||{}, t=(d.history||[]).filter(function(e){return e.type==='Tournament'&&e.finalRating;})
+      .sort(function(a,b){return a.endDate<b.endDate?-1:1;});
+    set('tt-rating',p.tournamentRating); set('tt-league',p.leagueRating);
+    if(p.activeRank) set('tt-rank','#'+p.activeRank); set('tt-club',p.club);
+    if(t.length){ var w=0,m=0; t.forEach(function(e){w+=e.wins||0;m+=e.matches||0;}); set('tt-record',w+'\u2013'+(m-w)); }
+    chart(t); events(t);
+    if(d.fetchedAt) set('tt-updated','Updated automatically from USA Table Tennis \u00b7 last checked '+new Date(d.fetchedAt).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})+'.');
+  }
+  var last=window.TT_FALLBACK, rt;
+  draw(last);
+  window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){draw(last);},150);});
+  fetch('data/usatt.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(d){ if(d&&d.player){ last=d; draw(d);} }).catch(function(){});
+})();
+</script>
 <script>document.getElementById('y').textContent=new Date().getFullYear();</script>
 </body>
 </html>
