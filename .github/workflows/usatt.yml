@@ -1,0 +1,59 @@
+name: Update USATT rating
+
+# Refreshes data/usatt.json from the USATT ratings API once a day.
+# The USATT API only allows browser requests from usatt.org, so the
+# homepage reads this copy instead of calling the API directly.
+
+on:
+  schedule:
+    - cron: "17 13 * * *"   # daily, 13:17 UTC (early morning Pacific)
+  workflow_dispatch: {}      # "Run workflow" button for a manual refresh
+
+permissions:
+  contents: write
+
+concurrency:
+  group: usatt-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Fetch rating data
+        run: |
+          set -euo pipefail
+          API="https://app-api.usatt.org/players/89638"
+          curl -fsS --retry 3 --max-time 30 "$API"         -o /tmp/player.json
+          curl -fsS --retry 3 --max-time 30 "$API/history" -o /tmp/history.json
+          jq -n --slurpfile p /tmp/player.json --slurpfile h /tmp/history.json '{
+            player:  ($p[0] | {usattId, club, tournamentRating, leagueRating, activeRank, leagueRank, lastPlayed}),
+            history: [ $h[0].results[] | {name, type, startDate, endDate, beginRating, finalRating, matches, wins} ]
+          }' > /tmp/new.json
+          # Refuse to publish an empty or broken answer.
+          jq -e '.player.tournamentRating > 0 and (.history | length) > 0' /tmp/new.json > /dev/null
+
+      - name: Commit if changed
+        run: |
+          set -euo pipefail
+          mkdir -p data
+          old=$(jq -S 'del(.fetchedAt)' data/usatt.json 2>/dev/null || echo '{}')
+          new=$(jq -S . /tmp/new.json)
+          last=$(git log -1 --format=%ct -- data/usatt.json 2>/dev/null || true)
+          age=$(( $(date +%s) - ${last:-0} ))
+          # Commit when the data changes, and at least every 30 days so
+          # GitHub does not pause this schedule for inactivity (60 days).
+          if [ "$old" != "$new" ] || [ "$age" -gt 2592000 ]; then
+            jq --arg t "$(date -u +%FT%TZ)" '. + {fetchedAt: $t}' /tmp/new.json > data/usatt.json
+            git config user.name  "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/usatt.json
+            git commit -m "Update USATT rating data"
+            git push
+          else
+            echo "No change in USATT data."
+          fi
