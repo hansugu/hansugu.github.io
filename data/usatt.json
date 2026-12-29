@@ -1,0 +1,94 @@
+{
+  "player": {
+    "usattId": 89638,
+    "club": "Seattle Pacific Table Tennis Club",
+    "tournamentRating": 2032,
+    "leagueRating": 2042,
+    "activeRank": 1218,
+    "leagueRank": 622,
+    "lastPlayed": "2026-12-21T00:00:00.000Z"
+  },
+  "history": [
+    {
+      "name": "Longmont Fall Open",
+      "type": "Tournament",
+      "startDate": "2012-11-10T12:00:00",
+      "endDate": "2012-11-10T12:00:00",
+      "beginRating": 0,
+      "finalRating": 1792,
+      "matches": 9,
+      "wins": 8
+    },
+    {
+      "name": "2013 Rocky Mountain State Games",
+      "type": "Tournament",
+      "startDate": "2013-07-21T12:00:00",
+      "endDate": "2013-07-21T12:00:00",
+      "beginRating": 1792,
+      "finalRating": 1788,
+      "matches": 5,
+      "wins": 3
+    },
+    {
+      "name": "2016 JOOLA NA Teams",
+      "type": "Tournament",
+      "startDate": "2016-11-25T12:00:00",
+      "endDate": "2016-11-27T12:00:00",
+      "beginRating": 1788,
+      "finalRating": 1897,
+      "matches": 17,
+      "wins": 7
+    },
+    {
+      "name": "America's Team Championship",
+      "type": "Tournament",
+      "startDate": "2017-05-27T12:00:00",
+      "endDate": "2017-05-28T12:00:00",
+      "beginRating": 1897,
+      "finalRating": 1989,
+      "matches": 21,
+      "wins": 10
+    },
+    {
+      "name": "Spttc Saturday Night League",
+      "type": "League",
+      "startDate": "2019-11-02T12:00:00",
+      "endDate": "2019-11-02T12:00:00",
+      "beginRating": 0,
+      "finalRating": 2034,
+      "matches": 6,
+      "wins": 3
+    },
+    {
+      "name": "2019 JOOLA North American Teams",
+      "type": "Tournament",
+      "startDate": "2019-11-29T12:00:00",
+      "endDate": "2019-12-01T12:00:00",
+      "beginRating": 1989,
+      "finalRating": 2017,
+      "matches": 22,
+      "wins": 13
+    },
+    {
+      "name": "SPTTC Saturday O-1300 League",
+      "type": "League",
+      "startDate": "2026-11-28T12:00:00",
+      "endDate": "2026-11-28T12:00:00",
+      "beginRating": 2034,
+      "finalRating": 2042,
+      "matches": 6,
+      "wins": 3
+    },
+    {
+      "name": "2026 US OPEN TABLE TENNIS CHAMPIONSHIPS",
+      "type": "Tournament",
+      "startDate": "2026-12-16T12:00:00",
+      "endDate": "2026-12-21T12:00:00",
+      "beginRating": 2017,
+      "finalRating": 2032,
+      "matches": 15,
+      "wins": 8
+    }
+  ],
+  "fetchedAt": "2026-12-29T23:09:07Z"
+}
