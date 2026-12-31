@@ -4,8 +4,8 @@
     "club": "Seattle Pacific Table Tennis Club",
     "tournamentRating": 2032,
     "leagueRating": 2042,
-    "activeRank": 1220,
-    "leagueRank": 623,
+    "activeRank": 1219,
+    "leagueRank": 622,
     "lastPlayed": "2026-12-21T00:00:00.000Z"
   },
   "history": [
@@ -90,5 +90,5 @@
       "wins": 8
     }
   ],
-  "fetchedAt": "2026-12-30T23:31:36Z"
+  "fetchedAt": "2026-12-31T20:34:00Z"
 }
